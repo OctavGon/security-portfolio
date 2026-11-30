@@ -13,7 +13,7 @@ Contact: [octavgonzalez@yahoo.com] · []
 | 1 | Operation Dead Deploy | Governance forensics, deployment audit trail | [Write up#1](https://github.com/OctavGon/security-portfolio/blob/main/Week%201%20Operation%20Dead%20Deploy.md) |
 | 2 | The Stolen Identity | App registration attack kill chain (Entra ID) | [Write up #2](https://github.com/OctavGon/security-portfolio/blob/main/Week%202%20The%20Stolen%20Identity.md) |
 | 3 | Privilege Audit | RBAC and least privilege | [Write up #3](https://github.com/OctavGon/security-portfolio/blob/main/Week%203%20Privilege%20Audit.md) |
-| 4 | Spin Up and Lock Down | Compute attack surface | coming, week 4 |
+| 4 | Spin Up and Lock Down | Compute attack surface | [Write up #4 ](https://github.com/OctavGon/security-portfolio/blob/main/Week%204%20The%20Friday%20Deploy.md)|
 | 5 | Network the Operative | Network segmentation | coming, week 5 |
 | 6 | Bucket Looting | Storage exposure hunting | coming, week 6 |
 | 7 | Find the Anomaly | Log analysis and KQL | coming, week 7 |
