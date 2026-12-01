@@ -4,7 +4,7 @@ Documented cloud security investigations, built in a live Azure tenant
 (Mad Hat Labs, a multi-user training environment).
 
 Target role: SOC Analyst / Security Analyst
-Currently: [Studying for Security+] | [Laredo]
+Currently: [Studying for Security+] | [Laredo/Texas]
 Contact: [octavgonzalez@yahoo.com] · [www.linkedin.com/in/octaviogonzaleziii/]
 
 ## Investigations
