@@ -14,7 +14,7 @@ Contact: [octavgonzalez@yahoo.com] · [www.linkedin.com/in/octaviogonzaleziii/]
 | 2 | The Stolen Identity | App registration attack kill chain (Entra ID) | [Write up #2](https://github.com/OctavGon/security-portfolio/blob/main/Week%202%20The%20Stolen%20Identity.md) |
 | 3 | Privilege Audit | RBAC and least privilege | [Write up #3](https://github.com/OctavGon/security-portfolio/blob/main/Week%203%20Privilege%20Audit.md) |
 | 4 | Spin Up and Lock Down | Compute attack surface | [Write up #4 ](https://github.com/OctavGon/security-portfolio/blob/main/Week%204%20The%20Friday%20Deploy.md)|
-| 5 | Network the Operative | Network segmentation | coming, week 5 |
+| 5 | Network the Operative | Network segmentation | [Write up #5](https://github.com/OctavGon/security-portfolio/blob/main/Week%205%20Network%20like%20a%20Operative.md) |
 | 6 | Bucket Looting | Storage exposure hunting | coming, week 6 |
 | 7 | Find the Anomaly | Log analysis and KQL | coming, week 7 |
 | 8 | Hunt the Threat | SIEM operations (Sentinel) | coming, week 8 |
