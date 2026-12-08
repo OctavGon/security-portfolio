@@ -26,13 +26,16 @@ As i saw earlier the address in the endpoint has /32 with means it beats the 0.0
 <img width="2507" height="834" alt="Screenshot 2026-12-07 195844" src="https://github.com/user-attachments/assets/63dee465-8696-4e75-821e-014a0aaf2838" />
 The private endpoint gets wired up properly, a private DNS zone answers for the storage accounts private link name and hands back the private IP instead of the public one. 
 
+## What i would summarize to show i Ticket
+Your service can connect to the storage account because its name points to a private endpoint in the workload subnet. The subnet's security rules allow this connection. Even though the route table sends normal outbound traffic through a virtual appliance, Azure uses a more specific route for the private endpoint. This means storage traffic goes directly through the private connection instead of the appliance. Public access can stay disabled because the service connects through the private network.
+
 <img width="637" height="740" alt="Screenshot 2026-12-07 224539" src="https://github.com/user-attachments/assets/94dedbf3-acf4-4b0a-b911-a0803c8b697e" />
 In this visual we see the steps we took.
 
-## What would i flag?
+## What I would i flag?
 I would check with the network team to make sure storage traffic is supposed to bypass the firewall inspection and that this is documented. Having a default route through the appliance does not guarantee that all outgoing traffic passes through it.
 
-## What i learned 
+## What I learned 
 - I learned that DNS can direct a service to a storage account's private IP address instead of its public address, allowing it to communicate through a private network connection.
 - I learned how NSG rules and route tables control network traffic and how a more specific route can send traffic through a Private Endpoint instead of a virtual appliance.
 
