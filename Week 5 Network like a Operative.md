@@ -6,13 +6,25 @@ I picked up a Ticket from the ap team saying that their service can reach the cu
 live multi-user Azure training tenant, Reader access
 
 ## Investigation
-1. We would start where the traffic would come from which would be in a VNET and the work load would be in a subnet with its own specific CIDR notation. As we know that thew VNET Private address is 10.60.0.0/16. So we go look at the VNET and look into the subnets under it in the settings well find the workload.
+#1. We would start where the traffic would come from which would be in a VNET and the work load would be in a subnet with its own specific CIDR notation. As we know that thew VNET Private address is 10.60.0.0/16. So we go look at the VNET and look into the subnets under it in the settings well find the workload.
 <img width="2501" height="957" alt="Screenshot 2026-12-07 174341" src="https://github.com/user-attachments/assets/fa14a19b-41b4-49ff-b087-9a488cce3bde" />
 This tells us where the traffic would start and which level of subnet controls apply.
 
-2. The next step we would look be the NSG which would work like a filter. We see on that the subnet has a column with a Security group name and one is assigned to the subnet. That would be where we go next to see the inbound security group rules which would give us an idea of what the network team scoped.
-
+#2. The next step we would look be the NSG which would work like a filter. We see on that the subnet has a column with a Security group name and one is assigned to the subnet. That would be where we go next to see the inbound security group rules which would give us an idea of what the network team scoped.
+<img width="2504" height="686" alt="Screenshot 2026-12-07 181526" src="https://github.com/user-attachments/assets/eec13a86-9006-44dc-8a0b-4fccd163387c" />
 As we can see there is one IP allowed to reach this workload over 443.
+
+#3. We have to find how the service with public access that is disabled is reachable from inside the VNET. Now we go and see where the packets go when they leave this subnet. As we know a subnet has a route table and it has a defined route.
+<img width="2504" height="650" alt="Screenshot 2026-12-07 183139" src="https://github.com/user-attachments/assets/47a7a50a-a434-41b5-861d-003ef2f53cb0" />
+The route is a single user defined route which is 0.0.0.0/0 pointed at a virtual appliance. This route is a classic forced tunnel and everything sent towards the internet must pass through this appliance for inspection. As from what i can see theres is a issue but ill check first with the Private endpoint first.
+
+#4. Now we go look at the Private Endpoint. We will be looking at the PE of the sitting in the workload subnet. Well go into its DNS configuration under settings to see the endpoints private IP address next to the storage accounts FQDN.
+<img width="2501" height="812" alt="Screenshot 2026-12-07 184638" src="https://github.com/user-attachments/assets/031b836a-f8e3-4508-965c-63978dec5fa1" />
+As i saw earlier the address in the endpoint has /32 with means it beats the 0.0.0.0/0 and would make the storage bound packets slip past the forced tunnel.
+
+#5. Next we see how the app would find a private address. The app asked for the storage account by name and DNS executed the rest. Well go into the DNS zone and look for its the record sets under DNS management. We see a Record for the storage account pointing at the IP we are familiar with.
+<img width="2507" height="834" alt="Screenshot 2026-12-07 195844" src="https://github.com/user-attachments/assets/63dee465-8696-4e75-821e-014a0aaf2838" />
+The private endpoint gets wired up properly, a private DNS zone answers for the storage accounts private link name and hands back the private IP instead of the public one. 
 
 ## What broke / what surprised me 
 The most credible section in the document. Dead ends, wrong guesses, the thing that took an hour. Employers know real work is messy. This section separates you from certificate collectors.
